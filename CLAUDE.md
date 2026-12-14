@@ -33,6 +33,7 @@ reactome-curator-workflows/
         ├── release-doi-batch/                         ← /release-doi-batch
         ├── admin-drive-readme/                       ← /admin-drive-readme
         ├── admin-curation-tracking/                  ← /admin-curation-tracking
+        ├── admin-webbench-student-guide/             ← /admin-webbench-student-guide
         ├── release-qa-tracker/                        ← /release-qa-tracker
         ├── analysis-reactome-mcp/                    ← /analysis-reactome-mcp
         ├── analysis-go-term-review/                  ← /analysis-go-term-review
@@ -147,6 +148,14 @@ inputs, and options.
   (`~/.config/reactome/curation-tracking/`) and must never be committed. The skill lists
   the files it needs and stops without that configuration. Bundles
   `team_projects_report.py` (stdlib only).
+- **`/admin-webbench-student-guide`** — Builds and maintains the WebBench student guide
+  for new curators, run by the editor-in-chief. `userguide_diff.py` compares the live,
+  public WebBench UserGuide (curator-tool-frontend `docs/UserGuide.md`) with the snapshot
+  used for the last update; a mail agent collects curator-list announcements and their
+  replies; the orchestrator drafts the update and an independent checker agent verifies
+  every claim against the UserGuide. Also answers WebBench how-to questions from the live
+  UserGuide. The guide, its Drive location and the mail are private
+  (`REACTOME_WEBBENCH_GUIDE_CONFIG`).
 
 - **`/release-qa-tracker`** — Turns QA comparison output (via `compare_dirs.sh`, or
   an existing Sheets/xlsx/csv) into a multi-sheet curator tracker workbook with

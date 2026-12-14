@@ -289,6 +289,19 @@ stops.
 /admin-curation-tracking
 ```
 
+### `/admin-webbench-student-guide`
+
+Builds and maintains the WebBench student guide, which teaches new curators to use
+WebBench. It finds what changed (the live WebBench UserGuide and the curator-list
+announcements), drafts the guide update, and fact-checks every claim against the
+UserGuide before the editor-in-chief applies it. It also answers WebBench how-to
+questions from the live UserGuide. The guide document and the mail are private and
+configured locally.
+
+```
+/admin-webbench-student-guide
+```
+
 ### `/spotlight-article-drafter`
 
 Drafts a candidate Reactome "Research Spotlight" article from a paper that used
@@ -353,6 +366,7 @@ database and ontology cross-checks.
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
 | `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
 | `/curation-charge-states` | The private configuration (`REACTOME_CHARGE_STATES_CONFIG`) and edit access to the cleanup tracker via the Google Sheets connector; the `gk-central` and `ols` servers; Python 3 (`openpyxl` for the link script); network access to `www.rhea-db.org` and `ftp.expasy.org`; the `curation-gap-fill` folder alongside it |
+| `/admin-webbench-student-guide` | For guide updates: the private configuration (`REACTOME_WEBBENCH_GUIDE_CONFIG`), a Gmail connector and a Google Docs connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com` |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 | `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
