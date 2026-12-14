@@ -300,6 +300,20 @@ formatting is a separate step, after a curator approves the wording and publish 
 /spotlight-article-drafter
 ```
 
+### `/analysis-go-term-review`
+
+Twice-monthly review of how GO changes affect Reactome, run by the editor-in-chief: GO
+terms being obsoleted, merged, renamed or discussed on the GO mailing lists and tickets,
+checked against what Reactome curation uses in gk_central, plus a full sweep of GO's edit
+file for used terms that are already obsolete or are obsoletion candidates. It reads the
+editor-in-chief's GO mail, so the mail settings and past reports are private and
+configured locally; without them it runs the sweep alone and says the mail was not
+checked.
+
+```
+/analysis-go-term-review
+```
+
 ### `/analysis-reactome-mcp`
 
 Sets up two read-only MCP servers for Claude Code and Claude Desktop: `gk-central`
@@ -340,6 +354,7 @@ database and ontology cross-checks.
 | `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
 | `/curation-charge-states` | The private configuration (`REACTOME_CHARGE_STATES_CONFIG`) and edit access to the cleanup tracker via the Google Sheets connector; the `gk-central` and `ols` servers; Python 3 (`openpyxl` for the link script); network access to `www.rhea-db.org` and `ftp.expasy.org`; the `curation-gap-fill` folder alongside it |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
+| `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
 
 > **Host allowlisting.** In Claude Code launched from the repo root,
