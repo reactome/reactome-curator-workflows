@@ -210,6 +210,21 @@ It produces two things, written under `output/<topic>/` (git-ignored):
 /curation-gap-fill
 ```
 
+### `/curation-charge-states`
+
+Fixes small molecules whose ChEBI ReferenceMolecule is not the pH 7.3 form. It works the
+cleanup tracker in reviewed batches: it checks each molecule's reactions in gk_central,
+separates simple reference swaps from reactions that need a proton rebalance (checked
+against Rhea) and from reactions where protonation is the point (never swapped), and
+writes a WebBench file plus a linked checklist for a curator to load and a reviewer to
+approve. It can also triage ChEBI IDs that are not in the pH 7.3 mapping, and run a
+release-QA check for new off-mapping entities. The tracker and the team's notes are
+private and configured locally; the skill stops without them.
+
+```
+/curation-charge-states
+```
+
 ### `/release-doi-batch`
 
 Generates a CrossRef DOI batch XML file (schema 5.3.1) for a release from DOIs.xlsx.
@@ -323,6 +338,7 @@ database and ontology cross-checks.
 | `/curation-update-from-paper` | The paper (PDF, PMID or DOI) and the pathway's Curator Tool event export or ST_ID; Python 3 with `python-docx` (and `matplotlib` for diagrams); access to `eutils.ncbi.nlm.nih.gov`; `gk-central` and `ols` servers recommended |
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
 | `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
+| `/curation-charge-states` | The private configuration (`REACTOME_CHARGE_STATES_CONFIG`) and edit access to the cleanup tracker via the Google Sheets connector; the `gk-central` and `ols` servers; Python 3 (`openpyxl` for the link script); network access to `www.rhea-db.org` and `ftp.expasy.org`; the `curation-gap-fill` folder alongside it |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
 

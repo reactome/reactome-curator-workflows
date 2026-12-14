@@ -1,0 +1,11 @@
+chebi	name	mapped_target	why
+CHEBI:16234	hydroxide	water	protonation is the reaction; the mapped target is the other participant
+CHEBI:25935	hydroperoxyl	superoxide	"Protonation of superoxide": the mapped target is the other participant
+CHEBI:17883	hydrogen chloride	chloride	acid dissociation is the reaction
+CHEBI:47266	hydrogen bromide	bromide	acid dissociation is the reaction
+CHEBI:43451	hydrogen iodide	iodide	acid dissociation is the reaction
+CHEBI:41609	carbonate	hydrogencarbonate	protonation state is the point of the reaction
+CHEBI:17137	hydrogensulfite	(see chebi_pH7_3_mapping.tsv)	protonation state is the point of the reaction
+CHEBI:18367	phosphate(3-)	hydrogenphosphate	protonation state is the point of the reaction
+CHEBI:33575	carboxylic acid	(see chebi_pH7_3_mapping.tsv)	generic class; protonation state is the point of the reaction
+CHEBI:30604	disulfanide	(see chebi_pH7_3_mapping.tsv)	protonation state is the point of the reaction
