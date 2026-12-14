@@ -260,6 +260,20 @@ depth, default 2).
 /admin-drive-readme --dry-run
 ```
 
+### `/admin-curation-tracking`
+
+Editorial administration, run by the editor-in-chief. Rebuilds the primary curation
+tracker and the monthly curation report from the Team_Projects sheet, gk_central, the
+release calendar, meeting minutes and the planning document. The skill is shared so the
+process is documented, but it needs access to private planning documents, and their links
+and team details are kept in a private configuration on the editor-in-chief's machine,
+not in this repo, for privacy. Without that configuration it lists the files it needs and
+stops.
+
+```
+/admin-curation-tracking
+```
+
 ### `/spotlight-article-drafter`
 
 Drafts a candidate Reactome "Research Spotlight" article from a paper that used
@@ -308,6 +322,7 @@ database and ontology cross-checks.
 | `/admin-drive-readme` | Python 3; Google API client libraries (in `requirements.txt`); OAuth credentials at `~/.config/reactome/credentials.json` |
 | `/curation-update-from-paper` | The paper (PDF, PMID or DOI) and the pathway's Curator Tool event export or ST_ID; Python 3 with `python-docx` (and `matplotlib` for diagrams); access to `eutils.ncbi.nlm.nih.gov`; `gk-central` and `ols` servers recommended |
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
+| `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
 
