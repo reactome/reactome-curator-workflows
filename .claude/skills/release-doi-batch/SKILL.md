@@ -1,3 +1,16 @@
+---
+name: release-doi-batch
+description: >
+  Generate the CrossRef DOI batch for a Reactome release, in two stages: format the
+  release's curation tracking sheet (e.g. Release 97.xlsx) into the canonical DOIs.xlsx
+  worksheet layout and validate it (StableIDs, DOIs, curator and contributor ORCIDs,
+  per-project consistency), then produce the CrossRef 5.3.1 batch XML from that
+  worksheet. Walks the curator through the validation report rather than fixing data
+  silently. Takes the release version, e.g. V97. Use for "DOIs for V97", "make the
+  CrossRef batch", "format the release sheet for DOIs", or when given a release
+  tracking spreadsheet.
+---
+
 # Generate DOI Batch Skill
 
 ## Purpose

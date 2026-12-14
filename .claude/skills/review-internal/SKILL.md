@@ -1,3 +1,18 @@
+---
+name: review-internal
+description: >
+  Formal internal peer review of a Reactome pathway report against Curator Guide V94,
+  producing the structured review DOCX in the established internal-review format: an
+  opening Critical Issues table, then reaction connectivity, GO biological process
+  assignments, literature (every PMID resolved against NCBI), summation quality,
+  general curation quality, a prioritized issue summary, and entity and event naming.
+  Disease and drug standards apply wherever the report carries that annotation. Runs
+  read-only gk_central and OLS checks when those servers are on. Needs the pathway
+  report DOCX; takes the pathway name, ST_ID, reviewer, date and optional release
+  version. Use for "review this pathway", "internal review of R-HSA-...", or when given
+  a pathway report to review.
+---
+
 # Internal Module Review Skill
 
 ## Purpose
