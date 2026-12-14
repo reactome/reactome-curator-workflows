@@ -37,6 +37,7 @@ reactome-curator-workflows/
         ├── curation-build-illustration/                ← /curation-build-illustration
         ├── curation-update-from-paper/                 ← /curation-update-from-paper
         ├── curation-gap-fill/                          ← /curation-gap-fill
+        ├── curation-new-species/                       ← /curation-new-species
         └── spotlight-article-drafter/                ← /spotlight-article-drafter
 ```
 
@@ -215,6 +216,15 @@ inputs, and options.
   bulk files. The skill shares its reference documents and DOCX, diagram and PubMed
   helpers with `/curation-update-from-paper`. It proposes only and never writes to
   the database.
+
+- **`/curation-new-species`** — Turns a request to add species (often for Plant Reactome
+  projections) into a WebBench checklist holding only the steps gk_central shows are still
+  needed. Fetches the NCBI lineage, finds the lowest taxon already in gk_central, follows
+  Reactome's own pattern for which intermediate taxa to create (it skips NCBI's unnamed
+  clades), picks templates and an unused abbreviation, and writes the checklist as an
+  .xlsx with a status dropdown (`build_checklist.py`, `openpyxl`). WebBench labels follow
+  the live UserGuide. Handoff contacts are private (`REACTOME_NEW_SPECIES_CONFIG`,
+  optional). Proposes only.
 
 - **`/spotlight-article-drafter`** — Drafts a candidate Reactome "Research Spotlight"
   article from a paper that used Reactome data or tools, producing both forms at once:

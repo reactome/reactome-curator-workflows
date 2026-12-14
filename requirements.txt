@@ -31,7 +31,8 @@
 # ── Spreadsheet I/O ────────────────────────────────────────────────────────────
 pandas==2.3.3           # /release-doi-batch — reads DOIs.xlsx
 openpyxl==3.1.5         # .xlsx output — /release-qa-tracker, /release-doi-batch,
-                        # /annotate-pathway-from-reviews-or-topic_name
+                        # /annotate-pathway-from-reviews-or-topic_name,
+                        # /curation-new-species
 
 # ── Google Drive + Docs API (/admin-drive-readme) ──────────────────────────────
 google-api-python-client==2.198.0

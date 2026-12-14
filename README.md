@@ -210,6 +210,18 @@ It produces two things, written under `output/<topic>/` (git-ignored):
 /curation-gap-fill
 ```
 
+### `/curation-new-species`
+
+Turns a request to add one or more species to Reactome or Plant Reactome into a WebBench
+checklist. It checks the species' NCBI lineage against gk_central so that existing taxa
+and cross-references are reused, creates only the intermediate taxa Reactome's own
+pattern uses, picks an unused abbreviation, and writes the steps in build order as a
+spreadsheet with a status column, ending with a verification query and the handoff.
+
+```
+/curation-new-species
+```
+
 ### `/release-doi-batch`
 
 Generates a CrossRef DOI batch XML file (schema 5.3.1) for a release from DOIs.xlsx.
@@ -308,6 +320,7 @@ database and ontology cross-checks.
 | `/admin-drive-readme` | Python 3; Google API client libraries (in `requirements.txt`); OAuth credentials at `~/.config/reactome/credentials.json` |
 | `/curation-update-from-paper` | The paper (PDF, PMID or DOI) and the pathway's Curator Tool event export or ST_ID; Python 3 with `python-docx` (and `matplotlib` for diagrams); access to `eutils.ncbi.nlm.nih.gov`; `gk-central` and `ols` servers recommended |
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
+| `/curation-new-species` | The species request (email or pasted); the `gk-central` server; access to `eutils.ncbi.nlm.nih.gov`; Python 3 with `openpyxl` |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
 
