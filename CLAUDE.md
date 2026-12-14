@@ -32,6 +32,7 @@ reactome-curator-workflows/
         ├── extract-reactions/                          ← /extract-reactions
         ├── release-doi-batch/                         ← /release-doi-batch
         ├── admin-drive-readme/                       ← /admin-drive-readme
+        ├── admin-curation-tracking/                  ← /admin-curation-tracking
         ├── release-qa-tracker/                        ← /release-qa-tracker
         ├── analysis-reactome-mcp/                    ← /analysis-reactome-mcp
         ├── curation-build-illustration/                ← /curation-build-illustration
@@ -134,6 +135,16 @@ inputs, and options.
 - **`/admin-drive-readme`** — Regenerates the Team Drive README as a formatted
   Google Doc from the live folder inventory. Python 3 + Google API client libraries;
   OAuth credentials at `~/.config/reactome/`. Supports `--dry-run`, `--depth N`.
+
+- **`/admin-curation-tracking`** — Editorial administration, run by the editor-in-chief.
+  Rebuilds the primary curation tracker and the monthly curation report from the
+  Team_Projects sheet (primary), gk_central `doRelease` checks, the release calendar,
+  meeting minutes and the planning document, with a review gate before anything is
+  written. Shared here for the process only: every document link, curator detail and
+  standing decision lives in a private configuration on the editor-in-chief's machine
+  (`~/.config/reactome/curation-tracking/`) and must never be committed. The skill lists
+  the files it needs and stops without that configuration. Bundles
+  `team_projects_report.py` (stdlib only).
 
 - **`/release-qa-tracker`** — Turns QA comparison output (via `compare_dirs.sh`, or
   an existing Sheets/xlsx/csv) into a multi-sheet curator tracker workbook with
