@@ -371,8 +371,11 @@ depth, default 2).
 
 Drafts a candidate Reactome "Research Spotlight" article from a paper that used
 Reactome data or tools, producing both forms at once: the short one-paragraph homepage
-teaser and the expanded long-form version. Drafts text only — final HTML/Joomla
-formatting is a separate step, after a curator approves the wording and publish date.
+teaser and the expanded long-form version, with an editorial note. Once a curator
+approves the wording, `build_spotlight_doc.py` (stdlib only) renders the final
+`SpotlightSummaries-<Surname><Year>.docx`: corresponding authors with emails and ORCID
+iDs, citation, web link, short and long summary, with real hyperlinks. The Joomla HTML
+is a separate step, after the publish date is set.
 
 ```
 /spotlight-article-drafter

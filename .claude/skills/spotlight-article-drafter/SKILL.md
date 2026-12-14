@@ -1,6 +1,6 @@
 ---
 name: spotlight-article-drafter
-description: Draft candidate Reactome "Research Spotlight" articles — both the short (one-paragraph) and expanded/long-form versions — that highlight a published paper's use of Reactome data or tools. Use this whenever Lisa asks to draft, write, or generate a Spotlight article, a "candidate spotlight," a spotlight blurb/summary, or asks whether a paper would make a good Spotlight — even if she just attaches a PDF/DOI and says something like "spotlight this," "is this a good candidate," "write up the long and short versions," or points at a paper found in a journal-scan/candidate deck and asks for the write-up. Also use it when she references the Spotlight tracking spreadsheet, the Spotlight archive, or a "how was Reactome used" slide and wants article text produced from it. This skill only drafts the article text/content — it does NOT do the final HTML/Joomla formatting, which is a separate step taken after a curator has approved the wording and a publish date.
+description: Draft candidate Reactome "Research Spotlight" articles — both the short (one-paragraph) and expanded/long-form versions — that highlight a published paper's use of Reactome data or tools. Use this whenever Lisa asks to draft, write, or generate a Spotlight article, a "candidate spotlight," a spotlight blurb/summary, or asks whether a paper would make a good Spotlight — even if she just attaches a PDF/DOI and says something like "spotlight this," "is this a good candidate," "write up the long and short versions," or points at a paper found in a journal-scan/candidate deck and asks for the write-up. Also use it when she references the Spotlight tracking spreadsheet, the Spotlight archive, or a "how was Reactome used" slide and wants article text produced from it. Once a curator approves the wording, it also renders the final SpotlightSummaries-<Surname><Year>.docx (corresponding authors with emails and ORCIDs, citation, web link, short and long summary) — use it for "this is approved, make the final". It does NOT do the HTML/Joomla formatting, which is a separate step taken after a curator has approved the wording and a publish date.
 ---
 
 # Reactome Spotlight Article Drafter
@@ -11,15 +11,23 @@ Reactome's homepage features one paper per month in a "Research Spotlight" that
 highlights an interesting or high-profile use of Reactome data/tools in the
 literature. Each Spotlight has two forms, both drafted at once:
 
-- **Short version** — a single, dense paragraph (roughly 80-150 words) for the
+- **Short summary** — a single, dense paragraph (roughly 120-170 words) for the
   homepage teaser and the permanent Spotlight Archive list.
-- **Expanded/long version** — a multi-paragraph piece (roughly 350-550 words)
-  giving background, method detail, and broader significance, used when a
-  curator wants a fuller writeup (e.g. for a newsletter or the author outreach
-  email).
+- **Long summary** — three or four paragraphs (roughly 300-400 words) giving
+  background, method detail, and broader significance, reached from the "More"
+  button on the homepage.
 
-Both are drafts for a curator (Lisa or a colleague) to review, edit, and
-schedule — never publish them or contact authors on her behalf.
+The work happens in two stages:
+
+1. **Draft** (Steps 1-6): both versions plus an editorial note, for a curator to
+   review and edit.
+2. **Final** (Step 7), only after a curator approves the wording: the approved
+   text rendered as `SpotlightSummaries-<FirstAuthorSurname><Year>.docx` in the
+   month's folder, in the layout the curators use (corresponding authors, citation,
+   web link, short summary, long summary).
+
+Both stages are for a curator (Lisa or a colleague) to review and schedule —
+never publish them or contact authors on her behalf.
 
 ## Before you start: gather the inputs
 
@@ -97,6 +105,23 @@ consistently cites the *issue* month, e.g. "August 2026," not the exact online
 publication date — check both and prefer the issue/print date if the two
 differ). Get the DOI or a stable article URL for linking the title.
 
+Resolve the PMID through NCBI E-utilities (search the DOI with the `[doi]` tag),
+never from memory, and check that the PubMed record's title, authors, journal
+and issue date match the paper. PubMed's `pubdate` is also the quickest way to
+find the issue month when the PDF shows only a year.
+
+Collect the **corresponding authors**, which the final document opens with:
+
+- **Names and emails** come from the paper's correspondence line. Use only the
+  authors the paper marks as corresponding.
+- **ORCID iDs** come from the article's Crossref record
+  (`https://api.crossref.org/works/<DOI>`, the `ORCID` field on each author).
+  Confirm each iD on `https://pub.orcid.org/v3.0/<iD>/person` (the name must
+  match). If neither source has one, say so; never guess an iD.
+- If an email you want is not in the paper (for example a senior author who is
+  not the corresponding author), it can be found on that author's other PubMed
+  records, but say where it came from and that this paper doesn't confirm it.
+
 ## Step 3 — Calibrate style against the archive
 
 Read `references/examples.md` before drafting. It holds verbatim short/long
@@ -127,24 +152,27 @@ the curators' current preferences. Notice, across examples:
 
 ## Step 4 — Draft the short version
 
-One paragraph, ~80-150 words. Structure:
+One paragraph, ~120-170 words. Structure:
 
-1. "In their [Month Year] [Journal] article, [Title](url), [Author] et al.
+1. "In their [Month Year] [Journal] article, “[Title](url)”, [Author] et al.
    ..." — what the paper did/found, in plain terms.
 2. How Reactome was specifically used and what it revealed (from Step 1).
 3. One closing sentence on the takeaway or broader implication.
 
-Format the title as a markdown link `[Title](url)`, and format any named
-Reactome pathway mentions as `[pathway text](Stable ID or DB_ID)` — this
-keeps the draft ready for the HTML conversion step downstream, so a curator
-can hand it straight on once it's approved.
+Format the title as a markdown link to the DOI, `“[Title](https://doi.org/…)”`,
+and link named Reactome pathways as
+`[pathway text](https://release.reactome.org/PathwayBrowser/#/R-HSA-…)`. Check
+each ID against the pathway name on reactome.org (or the gk-central server)
+before linking. This keeps the text ready for the final document (Step 7), which
+turns these into real hyperlinks.
 Prefix the draft with a `[Spotlight publish date]` placeholder rather than
 guessing a date; a curator assigns that when scheduling.
 
 ## Step 5 — Draft the expanded version
 
-350-550 words, several paragraphs, written to stand alone (don't assume the
-reader saw the short version). Typical shape:
+300-400 words in three or four paragraphs, written to stand alone (don't assume
+the reader saw the short version). Keep to that length: the approved finals are
+about twice the length of the short summary, not longer. Typical shape:
 
 1. **Background** — the problem or open question the field faced, without
    naming the paper yet (1-2 paragraphs for a general audience).
@@ -160,7 +188,10 @@ reader saw the short version). Typical shape:
    generally 1-2 sentences, matching the paper's own stated implications
    rather than adding claims of your own.
 
-Same linking conventions as the short version.
+Same linking conventions as the short version. Where the long summary first
+names the paper ("Zhang et al. (2026), in the July 23 issue of *Science*, …"),
+link the author phrase to the article's page on the journal site. The final
+document does not carry the PMID; put it in the editorial note.
 
 ## Step 6 — Add an editorial note for the curator (recommended)
 
@@ -189,17 +220,62 @@ Don't let this section talk you into softening or inflating the actual
 article text above — the article should be accurate regardless of how
 promising the Cons list looks.
 
-## Output
+## Draft output
 
-Deliver both versions (plus the editorial note) as a single document, clearly
-labeled "SHORT VERSION" / "EXPANDED VERSION" / "EDITORIAL NOTES", so a curator
-can review, edit, and pick a publish date. If Google Drive access is
-available and the curator has an existing "Spotlight candidates" folder,
-offer to save the draft there as a Google Doc (matching how these drafts are
-normally stored) in addition to sending the file directly. Otherwise, just
-deliver the file.
+Deliver both versions plus the editorial note as one draft, clearly labelled
+"SHORT VERSION" / "EXPANDED VERSION" / "EDITORIAL NOTES", with the citation,
+DOI, PMID and corresponding authors above them, so a curator can review and
+edit. Show it in the conversation; save a draft file to the month's folder only
+if the curator asks. Then stop and wait for approval.
 
-Remind whoever reviews the draft that the next step, once wording and a
-publish date are finalized, is converting the approved short paragraph into the
-HTML block used on the Reactome website. That conversion is a separate step and
-is not yet a skill in this repo — don't attempt it yourself as part of this one.
+## Step 7 — Final document (after approval)
+
+When a curator approves the wording, produce the final document. It drops the
+editorial note and the publish-date placeholder (the date goes in at the HTML
+step) and follows the layout in "The final document" in
+`references/examples.md`.
+
+1. Write the approved text as markdown with exactly these `## ` sections, in
+   order:
+
+   ```markdown
+   ## Corresponding authors
+   - Firstname Lastname email@institution ORCID: https://orcid.org/0000-…
+
+   ## Citation
+   F. Lastname et al., *Journal* Vol, article-or-pages (Year). DOI: 10.…/…
+
+   ## Web link
+   https://doi.org/10.…/…
+
+   ## Short summary
+   One paragraph.
+
+   ## Long summary
+   Three or four paragraphs, separated by blank lines.
+   ```
+
+   The citation follows the house form: initials before surnames, "et al."
+   after the first author when there are more than two, italic journal, volume,
+   article number or pages, year in parentheses, then the DOI.
+
+2. Render it with the bundled script (standard library only):
+
+   ```bash
+   python3 build_spotlight_doc.py final.md SpotlightSummaries-<Surname><Year>.docx
+   ```
+
+   It writes Heading 1 for "Corresponding authors", "Short summary" and "Long
+   summary", bold labels for "Citation" and "Web link", and real hyperlinks for
+   every markdown link and URL. It prints the word counts; check them against
+   the length bounds.
+
+3. Save the .docx to that month's folder in
+   `Outreach/Reactome Research Spotlight Impact Story/` (for example
+   `2026-11_November/`), named `SpotlightSummaries-<FirstAuthorSurname><Year>.docx`.
+   A curator opens it in Drive, where it can be kept as a Google Doc.
+
+Remind the curator that converting the approved short summary into the Joomla
+HTML block for the website is a separate step (the managing editor keeps it as
+a comment on the "Short summary" heading of the final doc). It is not yet a
+skill in this repo; don't attempt it as part of this one.

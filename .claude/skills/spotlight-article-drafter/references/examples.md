@@ -56,17 +56,18 @@ finished.
 Collagen formation, and Integrin cell-surface interactions") rather than saying
 "several immune pathways".
 
-**Pathway links.** In the published HTML, pathway mentions become
-`PathwayBrowser/#/<DB_ID>` links and the title becomes a link to the journal
-article. Mark these up in the draft only where the source supplies the
-identifier; never guess a Stable ID.
+**Pathway links.** In the final document, pathway mentions link to
+`https://release.reactome.org/PathwayBrowser/#/R-HSA-…` and the title links to
+the DOI. In the Joomla HTML these become relative `PathwayBrowser/#/R-HSA-…`
+links (older items used the numeric DB_ID). Link a pathway only after checking
+its ID against its name; never guess a Stable ID.
 
-**PMID.** Carried in the long form, parenthetically after the title. The short
-form usually omits it.
+**PMID.** Older long forms carried it after the title. The current final
+document (Zhang, October 2026) does not; keep the PMID in the editorial note.
 
-**Length.** Shorts in the archive run roughly 80-150 words; long forms roughly
-350-550. The December 2025 examples below run longer — that is the current upper
-bound, not a target.
+**Length.** The current finals run about 120-170 words for the short summary and
+300-400 words, in three or four paragraphs, for the long one. Older long forms
+(the December 2025 examples below) ran to 550; that length is no longer wanted.
 
 **Footnotes for curator caveats.** Where a curator wants to record a
 reservation about the paper's interpretation, the archive uses a `**` footnote
@@ -76,6 +77,93 @@ after the long form rather than softening the body text. See Stylianakis.
 Reactome (NIH-funded, open-source, manually curated, ELIXIR/Global Core Biodata
 Resource, dual text-and-network representation). This is reused month to month —
 do not rewrite it; ask for the current text.
+
+---
+
+## The final document
+
+The approved Spotlight is kept as `SpotlightSummaries-<FirstAuthorSurname><Year>`
+in the month's folder (e.g. `2026-10_October/SpotlightSummaries-Zhang2026`). Its
+layout, from that document (`build_spotlight_doc.py` reproduces it):
+
+| Block | Style | Content |
+|---|---|---|
+| Corresponding authors | Heading 1 | one line per corresponding author: name, email (and ORCID iD) |
+| Citation | bold label | `Y. Zhang et al., Science 393, eadz1652 (2026). DOI: 10.1126/science.adz1652` |
+| Web link | bold label | `https://doi.org/10.1126/science.adz1652` |
+| Short summary | Heading 1 | one paragraph, about 160 words |
+| Long summary | Heading 1 | four paragraphs, about 330 words |
+
+No editorial notes, no PMID and no publish date appear in it. The managing editor
+adds the Joomla HTML of the short summary, with the publish date, as a comment
+on the "Short summary" heading.
+
+Links in the final: the title (in curly quotes) links to the DOI; each named
+pathway links to `https://release.reactome.org/PathwayBrowser/#/R-HSA-…`; in the
+long summary, the first "<Author> et al." links to the article on the journal
+site.
+
+**Short summary** (Zhang et al., verbatim; links shown as markdown):
+
+> In their July 23 Science article, “[Single-cell multiomics connects 3D genome
+> and transcriptome alterations in Alzheimer’s disease](https://doi.org/10.1126/science.adz1652)”,
+> Zhang and coworkers examine perturbations in 3-dimensional structure of
+> chromatin in nuclei of the prefrontal cortex of individuals with Alzheimer's
+> Disease (AD) that may cause previously observed perturbations in gene
+> expression in AD. Using a new technique, GAGE-seq, that measures gene
+> expression and the proximity of genes to one another in the same cell, as well
+> as a technique that measures accessibility of the chromatin, they find that
+> active and inactive genes become increasingly intermingled in Alzheimer's
+> Disease, and the influence of nearby transcription control elements becomes
+> reduced while the influence of more distal elements is enhanced. Analysis of
+> the effects of the chromatin and transcriptional changes on genesets of
+> Reactome pathways shows a dramatic upregulation in mitochondrial function,
+> notably [respiratory electron transport](https://release.reactome.org/PathwayBrowser/#/R-HSA-611105),
+> and a decrease in [synaptic transmission](https://release.reactome.org/PathwayBrowser/#/R-HSA-112315)
+> and [receptor tyrosine kinase signaling](https://release.reactome.org/PathwayBrowser/#/R-HSA-9006934).
+> Knowledge of these effects may help guide the future development of
+> therapeutics.
+
+**Long summary** (verbatim):
+
+> Alzheimer's Disease (AD), the devastating neurodegenerative condition that is
+> the most common cause of dementia, is known to be accompanied by pathological
+> accumulations of proteins (extracellular amyloid plaques and intracellular
+> neurofibrillary tangles), as well as significantly altered transcription
+> patterns in various cell types in the brain. The causes of the changes in gene
+> expression are not well understood. [Zhang et al.](https://www.science.org/doi/10.1126/science.adz1652)
+> (2026) in the July 23 issue of Science have tested the possibility that changes
+> in the 3-dimensional configuration of chromatin in nuclei of various cell types
+> in the prefrontal cortices of individuals with AD may underlie the
+> pathology-associated changes in gene expression.
+>
+> Using a newly developed technique, Genome Architecture and Gene Expression by
+> sequencing (GAGE-seq), and more established techniques such as transposase
+> accessibility (snATAC-seq) and Xenium tissue-based transcript sequencing, they
+> find that mingling of active and inactive chromatin (A/B mingling) is
+> increased, 3-dimensional proximity of short-range cis-regulatory elements
+> (1-128 kb) to transcription start sites (TSSs) is decreased, and 3-dimensional
+> proximity of mid-range cis-regulatory elements (128-4096 kb) to TSSs is
+> increased in individuals with AD. These changes appear to be the result of
+> altered chromatin looping and result in increased expression of
+> senescence-associated genes in glial cells, dysregulation of X-linked genes in
+> females, and changes to expression of many other genes.
+>
+> To characterize the possible physiological effects of the altered chromatin
+> and transcription, Zhang et al. map the affected genes onto genesets from
+> Reactome pathways and pathways from other databases, and correlate the degree
+> of transcription alteration with the degree of chromatin A/B mingling. The
+> results show that the chromatin alterations appear to result in strong
+> transcriptional upregulation of mitochondrial function, especially
+> [respiratory electron transport](https://release.reactome.org/PathwayBrowser/#/R-HSA-611105),
+> while [transmission across chemical synapses](https://release.reactome.org/PathwayBrowser/#/R-HSA-112315)
+> and [signaling by receptor tyrosine kinases](https://release.reactome.org/PathwayBrowser/#/R-HSA-9006934)
+> are strongly downregulated.
+>
+> The discovery of the pathways affected by chromatin and transcription may
+> guide the development of therapeutics for AD. For example, drugs that target
+> metabolic and oxidative stress are currently under-represented in clinical
+> trials and may be prioritized.
 
 ---
 

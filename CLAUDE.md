@@ -288,8 +288,9 @@ Run by the editor-in-chief. The workflow is shared; the documents it works from 
 - **`/spotlight-article-drafter`** — Drafts a candidate Reactome "Research Spotlight"
   article from a paper that used Reactome data or tools, producing both forms at once:
   the short one-paragraph homepage/archive teaser and the expanded long-form version.
-  Drafts text only — final HTML/Joomla formatting is a separate step, done after a
-  curator approves the wording and publish date.
+  After approval, `build_spotlight_doc.py` renders the final
+  `SpotlightSummaries-<Surname><Year>.docx` (corresponding authors with emails and
+  ORCIDs, citation, web link, both summaries). The Joomla HTML is a separate step.
 
 ---
 
