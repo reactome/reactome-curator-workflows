@@ -271,6 +271,20 @@ formatting is a separate step, after a curator approves the wording and publish 
 /spotlight-article-drafter
 ```
 
+### `/analysis-go-term-review`
+
+Twice-monthly review of how GO changes affect Reactome, run by the editor-in-chief: GO
+terms being obsoleted, merged, renamed or discussed on the GO mailing lists and tickets,
+checked against what Reactome curation uses in gk_central, plus a full sweep of GO's edit
+file for used terms that are already obsolete or are obsoletion candidates. It reads the
+editor-in-chief's GO mail, so the mail settings and past reports are private and
+configured locally; without them it runs the sweep alone and says the mail was not
+checked.
+
+```
+/analysis-go-term-review
+```
+
 ### `/analysis-reactome-mcp`
 
 Sets up two read-only MCP servers for Claude Code and Claude Desktop: `gk-central`
@@ -309,6 +323,7 @@ database and ontology cross-checks.
 | `/curation-update-from-paper` | The paper (PDF, PMID or DOI) and the pathway's Curator Tool event export or ST_ID; Python 3 with `python-docx` (and `matplotlib` for diagrams); access to `eutils.ncbi.nlm.nih.gov`; `gk-central` and `ols` servers recommended |
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
+| `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
 
 > **Host allowlisting.** In Claude Code launched from the repo root,

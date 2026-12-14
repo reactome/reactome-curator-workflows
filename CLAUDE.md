@@ -34,6 +34,7 @@ reactome-curator-workflows/
         ├── admin-drive-readme/                       ← /admin-drive-readme
         ├── release-qa-tracker/                        ← /release-qa-tracker
         ├── analysis-reactome-mcp/                    ← /analysis-reactome-mcp
+        ├── analysis-go-term-review/                  ← /analysis-go-term-review
         ├── curation-build-illustration/                ← /curation-build-illustration
         ├── curation-update-from-paper/                 ← /curation-update-from-paper
         ├── curation-gap-fill/                          ← /curation-gap-fill
@@ -148,6 +149,15 @@ inputs, and options.
   by the curator in their own terminal — never in the repo, a Claude config file,
   or the chat; gk_central host/ports are private too (the repo is public). Other
   skills use these servers optionally.
+
+- **`/analysis-go-term-review`** — Twice-monthly review of GO changes that affect
+  Reactome, run by the editor-in-chief. A mail agent reads the GO mailing-list notices,
+  ticket digests and assigned tickets while the orchestrator sweeps GO's edit file
+  (`go-edit.obo` on master) through gk_central for used terms that are obsolete (query
+  2a) or obsoletion candidates (2b); `go_edit_sweep.py` gives replacements and their
+  gk_central status. Writes a short report of actions, assigned tickets, open discussion
+  and carried-forward items. The mail label, account and past reports are private
+  (`REACTOME_GO_REVIEW_CONFIG`); without them it runs the sweep only. Read-only.
 
 - **`/curation-build-illustration`** — Builds/extends an EHLD-style pathway
   illustration (1366×768 SVG). **Preferred mode: modify an existing published EHLD
