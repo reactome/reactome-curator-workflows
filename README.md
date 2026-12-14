@@ -225,6 +225,18 @@ private and configured locally; the skill stops without them.
 /curation-charge-states
 ```
 
+### `/curation-new-species`
+
+Turns a request to add one or more species to Reactome or Plant Reactome into a WebBench
+checklist. It checks the species' NCBI lineage against gk_central so that existing taxa
+and cross-references are reused, creates only the intermediate taxa Reactome's own
+pattern uses, picks an unused abbreviation, and writes the steps in build order as a
+spreadsheet with a status column, ending with a verification query and the handoff.
+
+```
+/curation-new-species
+```
+
 ### `/release-doi-batch`
 
 Generates a CrossRef DOI batch XML file (schema 5.3.1) for a release from DOIs.xlsx.
@@ -367,6 +379,7 @@ database and ontology cross-checks.
 | `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
 | `/curation-charge-states` | The private configuration (`REACTOME_CHARGE_STATES_CONFIG`) and edit access to the cleanup tracker via the Google Sheets connector; the `gk-central` and `ols` servers; Python 3 (`openpyxl` for the link script); network access to `www.rhea-db.org` and `ftp.expasy.org`; the `curation-gap-fill` folder alongside it |
 | `/admin-webbench-student-guide` | For guide updates: the private configuration (`REACTOME_WEBBENCH_GUIDE_CONFIG`), a Gmail connector and a Google Docs connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com` |
+| `/curation-new-species` | The species request (email or pasted); the `gk-central` server; access to `eutils.ncbi.nlm.nih.gov`; Python 3 with `openpyxl` |
 | `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 | `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |

@@ -41,6 +41,7 @@ reactome-curator-workflows/
         ├── curation-update-from-paper/                 ← /curation-update-from-paper
         ├── curation-gap-fill/                          ← /curation-gap-fill
         ├── curation-charge-states/                     ← /curation-charge-states
+        ├── curation-new-species/                       ← /curation-new-species
         └── spotlight-article-drafter/                ← /spotlight-article-drafter
 ```
 
@@ -258,6 +259,14 @@ inputs, and options.
   checklist. Mode 2 triages ChEBI IDs missing from the mapping; mode 3 is a release-QA
   check. The tracker, source lists and team notes are private, in a local configuration
   (`REACTOME_CHARGE_STATES_CONFIG`), never in the repo. Proposes only.
+- **`/curation-new-species`** — Turns a request to add species (often for Plant Reactome
+  projections) into a WebBench checklist holding only the steps gk_central shows are still
+  needed. Fetches the NCBI lineage, finds the lowest taxon already in gk_central, follows
+  Reactome's own pattern for which intermediate taxa to create (it skips NCBI's unnamed
+  clades), picks templates and an unused abbreviation, and writes the checklist as an
+  .xlsx with a status dropdown (`build_checklist.py`, `openpyxl`). WebBench labels follow
+  the live UserGuide. Handoff contacts are private (`REACTOME_NEW_SPECIES_CONFIG`,
+  optional). Proposes only.
 
 - **`/spotlight-article-drafter`** — Drafts a candidate Reactome "Research Spotlight"
   article from a paper that used Reactome data or tools, producing both forms at once:
