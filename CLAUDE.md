@@ -37,6 +37,7 @@ reactome-curator-workflows/
         ├── curation-build-illustration/                ← /curation-build-illustration
         ├── curation-update-from-paper/                 ← /curation-update-from-paper
         ├── curation-gap-fill/                          ← /curation-gap-fill
+        ├── curation-charge-states/                     ← /curation-charge-states
         └── spotlight-article-drafter/                ← /spotlight-article-drafter
 ```
 
@@ -215,6 +216,18 @@ inputs, and options.
   bulk files. The skill shares its reference documents and DOCX, diagram and PubMed
   helpers with `/curation-update-from-paper`. It proposes only and never writes to
   the database.
+
+- **`/curation-charge-states`** — Fixes small molecules whose ChEBI ReferenceMolecule is
+  not the pH 7.3 form (the pH 7.3 / charge-state cleanup). Mode 1 works a batch from the
+  cleanup tracker: gk_central queries place each molecule in each reaction, and reactions
+  are classed as reference swap (A), proton rebalance against Rhea (B), or do-not-swap
+  (C, `tier_c_exceptions.tsv`). Parallel molecule-analyst agents and an independent batch
+  checker feed an orchestrator that alone writes the tracker and the files.
+  `write_batch.py` writes new ReferenceMolecules as a WebBench staging JSON (through
+  `curation-gap-fill/staging_from_md.py`) and the edits to existing instances as a linked
+  checklist. Mode 2 triages ChEBI IDs missing from the mapping; mode 3 is a release-QA
+  check. The tracker, source lists and team notes are private, in a local configuration
+  (`REACTOME_CHARGE_STATES_CONFIG`), never in the repo. Proposes only.
 
 - **`/spotlight-article-drafter`** — Drafts a candidate Reactome "Research Spotlight"
   article from a paper that used Reactome data or tools, producing both forms at once:
