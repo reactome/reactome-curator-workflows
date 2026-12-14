@@ -32,6 +32,7 @@ reactome-curator-workflows/
         ├── extract-reactions/                          ← /extract-reactions
         ├── release-doi-batch/                         ← /release-doi-batch
         ├── admin-drive-readme/                       ← /admin-drive-readme
+        ├── admin-webbench-student-guide/             ← /admin-webbench-student-guide
         ├── release-qa-tracker/                        ← /release-qa-tracker
         ├── analysis-reactome-mcp/                    ← /analysis-reactome-mcp
         ├── curation-build-illustration/                ← /curation-build-illustration
@@ -134,6 +135,15 @@ inputs, and options.
 - **`/admin-drive-readme`** — Regenerates the Team Drive README as a formatted
   Google Doc from the live folder inventory. Python 3 + Google API client libraries;
   OAuth credentials at `~/.config/reactome/`. Supports `--dry-run`, `--depth N`.
+
+- **`/admin-webbench-student-guide`** — Builds and maintains the WebBench student guide
+  for new curators, run by the editor-in-chief. `userguide_diff.py` compares the live,
+  public WebBench UserGuide (curator-tool-frontend `docs/UserGuide.md`) with the snapshot
+  used for the last update; a mail agent collects curator-list announcements and their
+  replies; the orchestrator drafts the update and an independent checker agent verifies
+  every claim against the UserGuide. Also answers WebBench how-to questions from the live
+  UserGuide. The guide, its Drive location and the mail are private
+  (`REACTOME_WEBBENCH_GUIDE_CONFIG`).
 
 - **`/release-qa-tracker`** — Turns QA comparison output (via `compare_dirs.sh`, or
   an existing Sheets/xlsx/csv) into a multi-sheet curator tracker workbook with
