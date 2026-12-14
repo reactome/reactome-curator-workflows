@@ -122,7 +122,9 @@ is already running.
 Invoke a skill by typing its name at the Claude Code prompt. Claude will prompt you
 for anything it needs.
 
-### `/review-internal`
+### Review
+
+#### `/review-internal`
 
 Formal structured internal review of a pathway report against Curator Guide V94,
 producing a prioritized seven-section review DOCX that opens with a Critical Issues
@@ -144,7 +146,9 @@ top of the report, so the file carries its own filing instructions.
 /review-internal "HHV8 Infection" R-HSA-9973849 "Lisa Matthews" 2026-06-16 V95
 ```
 
-### `/annotate-pathway-from-reviews-or-topic_name`
+### Pre-curation and curation
+
+#### `/annotate-pathway-from-reviews-or-topic_name`
 
 AI-assisted pre-curation. From supplied references (Mode A: PMIDs, DOIs, or PDFs) or
 a biological topic (Mode B), proposes a complete pathway → subpathway → reaction
@@ -157,7 +161,7 @@ left marked **PENDING CURATOR VERIFICATION**.
 /annotate-pathway-from-reviews-or-topic_name
 ```
 
-### `/extract-reactions`
+#### `/extract-reactions`
 
 Extracts a reaction graph for a named pathway from one or more review PDFs. Writes
 `<pathway-slug>_reactions.csv` (Title, Input, Output, Catalyst, Regulators, Reviews,
@@ -169,7 +173,7 @@ NCBI E-utilities and never recovered from training data. Pre-curation draft.
 /extract-reactions "Wnt Signaling Pathway"
 ```
 
-### `/curation-update-from-paper`
+#### `/curation-update-from-paper`
 
 Turns a newly published primary paper into a curation update proposal for an
 **existing** pathway. Give it the paper (PDF, PMID or DOI) plus the Curator Tool event
@@ -185,7 +189,7 @@ before the document renders. Proposes only; never writes to the database.
 /curation-update-from-paper
 ```
 
-### `/curation-gap-fill`
+#### `/curation-gap-fill`
 
 Fills curation gaps from a **review paper**. Give it one paper, usually a review; it
 asks you for **anchor nodes**, the existing ST_IDs you think matter. It then proposes
@@ -210,7 +214,7 @@ It produces two things, written under `output/<topic>/` (git-ignored):
 /curation-gap-fill
 ```
 
-### `/curation-charge-states`
+#### `/curation-charge-states`
 
 Fixes small molecules whose ChEBI ReferenceMolecule is not the pH 7.3 form. It works the
 cleanup tracker in reviewed batches: it checks each molecule's reactions in gk_central,
@@ -225,7 +229,7 @@ private and configured locally; the skill stops without them.
 /curation-charge-states
 ```
 
-### `/curation-new-species`
+#### `/curation-new-species`
 
 Turns a request to add one or more species to Reactome or Plant Reactome into a WebBench
 checklist. It checks the species' NCBI lineage against gk_central so that existing taxa
@@ -237,27 +241,7 @@ spreadsheet with a status column, ending with a verification query and the hando
 /curation-new-species
 ```
 
-### `/release-doi-batch`
-
-Generates a CrossRef DOI batch XML file (schema 5.3.1) for a release from DOIs.xlsx.
-
-```
-/release-doi-batch V97
-```
-
-### `/release-qa-tracker`
-
-Turns QA comparison output into a multi-sheet curator tracker workbook with per-row
-Status dropdowns (`Not Done` / `Fixed` / `Skipped`) and a Comments column. Runs
-`compare_dirs.sh` against two QA output directories, or starts from an existing Google
-Sheets URL / `.xlsx` / `.csv`. Pauses for curator approval of the included-vs-skipped
-file list before building the workbook.
-
-```
-/release-qa-tracker
-```
-
-### `/curation-build-illustration`
+#### `/curation-build-illustration`
 
 Builds or extends an EHLD-style pathway illustration (1366×768 SVG). The preferred
 mode is **modifying an existing published EHLD** fetched by ST_ID (Mode A) — it
@@ -277,55 +261,32 @@ attribution, a gaps file, and the downloaded icons.
 /curation-build-illustration
 ```
 
-### `/admin-drive-readme`
+### Analysis
 
-Regenerates the Reactome Team Drive README as a formatted Google Doc from the live
-folder inventory. Supports `--dry-run` (preview, no write) and `--depth N` (inventory
-depth, default 2).
+#### `/analysis-reactome-mcp`
 
-```
-/admin-drive-readme --dry-run
-```
-
-### `/admin-curation-tracking`
-
-Editorial administration, run by the editor-in-chief. Rebuilds the primary curation
-tracker and the monthly curation report from the Team_Projects sheet, gk_central, the
-release calendar, meeting minutes and the planning document. The skill is shared so the
-process is documented, but it needs access to private planning documents, and their links
-and team details are kept in a private configuration on the editor-in-chief's machine,
-not in this repo, for privacy. Without that configuration it lists the files it needs and
-stops.
+Sets up two read-only MCP servers for Claude Code and Claude Desktop: `gk-central`
+(a nightly-refreshed copy of gk_central on the curator server) and `ols` (EBI
+ontology lookups). It opens with a menu of three functions: **install** both servers
+(with an explanation of how they work and a list of what changes on your computer),
+**enable or disable** them, and **update** the setup when you choose to (new
+password, new server address, new software versions, or checking that the nightly
+gk_central refresh has run). Passwords go into the macOS Keychain from your own
+terminal — never into the repo, a Claude config file, or the chat — and gk_central
+connection details come from a connection card (curators email Marc Gillespie for
+it), not this public repo. Once a server is on, `/review-internal`,
+`/release-doi-batch`, `/curation-update-from-paper`, `/curation-gap-fill`,
+`/curation-charge-states`, `/curation-new-species`, `/analysis-go-term-review` and
+`/admin-curation-tracking` use it for database and ontology checks.
 
 ```
-/admin-curation-tracking
+/analysis-reactome-mcp            # opens the menu
+/analysis-reactome-mcp install
+/analysis-reactome-mcp disable gk-central
+/analysis-reactome-mcp update
 ```
 
-### `/admin-webbench-student-guide`
-
-Builds and maintains the WebBench student guide, which teaches new curators to use
-WebBench. It finds what changed (the live WebBench UserGuide and the curator-list
-announcements), drafts the guide update, and fact-checks every claim against the
-UserGuide before the editor-in-chief applies it. It also answers WebBench how-to
-questions from the live UserGuide. The guide document and the mail are private and
-configured locally.
-
-```
-/admin-webbench-student-guide
-```
-
-### `/spotlight-article-drafter`
-
-Drafts a candidate Reactome "Research Spotlight" article from a paper that used
-Reactome data or tools, producing both forms at once: the short one-paragraph homepage
-teaser and the expanded long-form version. Drafts text only — final HTML/Joomla
-formatting is a separate step, after a curator approves the wording and publish date.
-
-```
-/spotlight-article-drafter
-```
-
-### `/analysis-go-term-review`
+#### `/analysis-go-term-review`
 
 Twice-monthly review of how GO changes affect Reactome, run by the editor-in-chief: GO
 terms being obsoleted, merged, renamed or discussed on the GO mailing lists and tickets,
@@ -339,26 +300,82 @@ checked.
 /analysis-go-term-review
 ```
 
-### `/analysis-reactome-mcp`
+### Release
 
-Sets up two read-only MCP servers for Claude Code and Claude Desktop: `gk-central`
-(a nightly-refreshed copy of gk_central on the curator server) and `ols` (EBI
-ontology lookups). It opens with a menu of three functions: **install** both servers
-(with an explanation of how they work and a list of what changes on your computer),
-**enable or disable** them, and **update** the setup when you choose to (new
-password, new server address, new software versions, or checking that the nightly
-gk_central refresh has run). Passwords go into the macOS Keychain from your own
-terminal — never into the repo, a Claude config file, or the chat — and gk_central
-connection details come from a connection card (curators email Marc Gillespie for
-it), not this public repo. Once a server is on, `/review-internal`,
-`/release-doi-batch`, `/curation-update-from-paper` and `/curation-gap-fill` use it for
-database and ontology cross-checks.
+#### `/release-doi-batch`
+
+Generates a CrossRef DOI batch XML file (schema 5.3.1) for a release from DOIs.xlsx.
 
 ```
-/analysis-reactome-mcp            # opens the menu
-/analysis-reactome-mcp install
-/analysis-reactome-mcp disable gk-central
-/analysis-reactome-mcp update
+/release-doi-batch V97
+```
+
+#### `/release-qa-tracker`
+
+Turns QA comparison output into a multi-sheet curator tracker workbook with per-row
+Status dropdowns (`Not Done` / `Fixed` / `Skipped`) and a Comments column. Runs
+`compare_dirs.sh` against two QA output directories, or starts from an existing Google
+Sheets URL / `.xlsx` / `.csv`. Pauses for curator approval of the included-vs-skipped
+file list before building the workbook.
+
+```
+/release-qa-tracker
+```
+
+### Editorial administration
+
+These run as part of editorial administration by the editor-in-chief. They are shared so
+the process is documented; the documents they work from stay private (see
+[Private Configuration](#private-configuration)).
+
+#### `/admin-curation-tracking`
+
+Editorial administration, run by the editor-in-chief. Rebuilds the primary curation
+tracker and the monthly curation report from the Team_Projects sheet, gk_central, the
+release calendar, meeting minutes and the planning document. The skill is shared so the
+process is documented, but it needs access to private planning documents, and their links
+and team details are kept in a private configuration on the editor-in-chief's machine,
+not in this repo, for privacy. Without that configuration it lists the files it needs and
+stops.
+
+```
+/admin-curation-tracking
+```
+
+#### `/admin-webbench-student-guide`
+
+Builds and maintains the WebBench student guide, which teaches new curators to use
+WebBench. It finds what changed (the live WebBench UserGuide and the curator-list
+announcements), drafts the guide update, and fact-checks every claim against the
+UserGuide before the editor-in-chief applies it. It also answers WebBench how-to
+questions from the live UserGuide. The guide document and the mail are private and
+configured locally.
+
+```
+/admin-webbench-student-guide
+```
+
+#### `/admin-drive-readme`
+
+Regenerates the Reactome Team Drive README as a formatted Google Doc from the live
+folder inventory. Supports `--dry-run` (preview, no write) and `--depth N` (inventory
+depth, default 2).
+
+```
+/admin-drive-readme --dry-run
+```
+
+### Outreach
+
+#### `/spotlight-article-drafter`
+
+Drafts a candidate Reactome "Research Spotlight" article from a paper that used
+Reactome data or tools, producing both forms at once: the short one-paragraph homepage
+teaser and the expanded long-form version. Drafts text only — final HTML/Joomla
+formatting is a separate step, after a curator approves the wording and publish date.
+
+```
+/spotlight-article-drafter
 ```
 
 ---
@@ -370,19 +387,19 @@ database and ontology cross-checks.
 | `/review-internal` | Pathway report DOCX and Curator Guide PDF uploaded to the conversation; Python 3 (stdlib only) and access to `eutils.ncbi.nlm.nih.gov` for PMID verification |
 | `/annotate-pathway-from-reviews-or-topic_name` | claude.ai Pro/Team/Enterprise (Projects) or the Claude API; PubMed and PMC MCP servers recommended; internet access for Mode B |
 | `/extract-reactions` | One or more review-article PDFs; internet access to `eutils.ncbi.nlm.nih.gov` |
-| `/release-doi-batch` | DOIs.xlsx from the Team Drive; Python 3 with `pandas` and `openpyxl` |
-| `/release-qa-tracker` | Python 3 with `openpyxl`; two QA output directories, or an existing comparison file |
-| `/curation-build-illustration` | Python 3 (stdlib only); network access to `reactome.org` for name search and icon/EHLD download (accession lookup works offline); a base-EHLD ST_ID for Mode A, or a sample image for Mode C |
-| `/admin-drive-readme` | Python 3; Google API client libraries (in `requirements.txt`); OAuth credentials at `~/.config/reactome/credentials.json` |
 | `/curation-update-from-paper` | The paper (PDF, PMID or DOI) and the pathway's Curator Tool event export or ST_ID; Python 3 with `python-docx` (and `matplotlib` for diagrams); access to `eutils.ncbi.nlm.nih.gov`; `gk-central` and `ols` servers recommended |
 | `/curation-gap-fill` | The paper (PDF preferred, so its figures can be read) and your anchor-node ST_IDs; Python 3 with `python-docx` and `matplotlib`; macOS (figure rendering uses the built-in PDFKit via `swift`); the `gk-central` and `ols` servers (see `/analysis-reactome-mcp`); network access to `eutils.ncbi.nlm.nih.gov`, `reactome.org`, `www.wikipathways.org`, `rest.kegg.jp`, `api.geneontology.org` and `www.guidetopharmacology.org`; the `curation-update-from-paper` folder alongside it (shared helpers) |
-| `/admin-curation-tracking` | Editor-in-chief only: the private configuration at `~/.config/reactome/curation-tracking/`; Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
 | `/curation-charge-states` | The private configuration (`REACTOME_CHARGE_STATES_CONFIG`) and edit access to the cleanup tracker via the Google Sheets connector; the `gk-central` and `ols` servers; Python 3 (`openpyxl` for the link script); network access to `www.rhea-db.org` and `ftp.expasy.org`; the `curation-gap-fill` folder alongside it |
-| `/admin-webbench-student-guide` | For guide updates: the private configuration (`REACTOME_WEBBENCH_GUIDE_CONFIG`), a Gmail connector and a Google Docs connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com` |
 | `/curation-new-species` | The species request (email or pasted); the `gk-central` server; access to `eutils.ncbi.nlm.nih.gov`; Python 3 with `openpyxl` |
-| `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
-| `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
+| `/curation-build-illustration` | Python 3 (stdlib only); network access to `reactome.org` for name search and icon/EHLD download (accession lookup works offline); a base-EHLD ST_ID for Mode A, or a sample image for Mode C |
 | `/analysis-reactome-mcp` | Python 3 (stdlib only); `uv`; Claude Code and/or Claude Desktop; the gk_central connection card — email Marc Gillespie for it (for `gk-central`) |
+| `/analysis-go-term-review` | The `gk-central` server; for the mail part, the private configuration (`REACTOME_GO_REVIEW_CONFIG`) and a Gmail connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com`; `WebFetch` for GitHub tickets |
+| `/release-doi-batch` | DOIs.xlsx from the Team Drive; Python 3 with `pandas` and `openpyxl` |
+| `/release-qa-tracker` | Python 3 with `openpyxl`; two QA output directories, or an existing comparison file |
+| `/admin-curation-tracking` | Editor-in-chief only: the private configuration (`REACTOME_TRACKING_CONFIG`); Google Drive, Docs and Sheets connectors with read access to the planning sources and edit access to the tracker folder; the `gk-central` server; Python 3 (stdlib only) |
+| `/admin-webbench-student-guide` | For guide updates: the private configuration (`REACTOME_WEBBENCH_GUIDE_CONFIG`), a Gmail connector and a Google Docs connector; Python 3 (stdlib only); network access to `raw.githubusercontent.com` |
+| `/admin-drive-readme` | Python 3; Google API client libraries (in `requirements.txt`); OAuth credentials at `~/.config/reactome/credentials.json` |
+| `/spotlight-article-drafter` | The candidate paper (PDF, DOI, or URL) |
 
 > **Host allowlisting.** In Claude Code launched from the repo root,
 > `.claude/settings.json` allows `WebFetch` to `eutils.ncbi.nlm.nih.gov` and
@@ -391,9 +408,39 @@ database and ontology cross-checks.
 > Python helpers instead, so they ask for Bash approval on first run — that is
 > expected, not a misconfiguration. (`/curation-gap-fill` reaches NCBI, reactome.org,
 > WikiPathways, KEGG, the Gene Ontology API and Guide to Pharmacology; KEGG is used
-> as a comparison only and nothing from it is copied into a proposal.) In claude.ai (browser), add both hosts manually via
+> as a comparison only and nothing from it is copied into a proposal.) The same goes
+> for `/curation-charge-states` (Rhea: `www.rhea-db.org`, `ftp.expasy.org`),
+> `/analysis-go-term-review` and `/admin-webbench-student-guide`
+> (`raw.githubusercontent.com`). In claude.ai (browser), add both hosts manually via
 > **Settings → Capabilities → Domain allowlist**. Without network access, PMID
 > resolution and icon search fail rather than falling back to fabricated values.
+
+---
+
+## Private Configuration
+
+Some skills work from material that cannot go in a public repo: planning documents,
+trackers, mail and contacts. They keep the process here and read the private part from
+a folder on your machine, named by an environment variable:
+
+| Skill | Variable | Without it |
+|---|---|---|
+| `/admin-curation-tracking` | `REACTOME_TRACKING_CONFIG` | stops and lists the files it needs |
+| `/admin-webbench-student-guide` | `REACTOME_WEBBENCH_GUIDE_CONFIG` | answers WebBench questions only |
+| `/analysis-go-term-review` | `REACTOME_GO_REVIEW_CONFIG` | runs the GO edit-file sweep only |
+| `/curation-charge-states` | `REACTOME_CHARGE_STATES_CONFIG` | stops (needs the cleanup tracker) |
+| `/curation-new-species` | `REACTOME_NEW_SPECIES_CONFIG` | asks who gets the handoff |
+
+Each defaults to a folder under `~/.config/reactome/`. To use a private Google Drive
+folder instead (so it syncs between your Macs), set the variable in
+`~/.claude/settings.json`:
+
+```json
+{ "env": { "REACTOME_GO_REVIEW_CONFIG": "/Users/<you>/My Drive/Reactome/GO Reports/config" } }
+```
+
+Never commit anything from these folders. Keep credentials out of them: OAuth tokens
+stay in `~/.config/reactome/`, passwords in the macOS Keychain.
 
 ---
 
@@ -406,8 +453,11 @@ To use a skill in the claude.ai desktop app, zip its directory and upload it via
 zip -r review-internal.zip .claude/skills/review-internal/
 ```
 
-`/curation-gap-fill` uses helpers and reference documents from the
-`curation-update-from-paper` folder, so zip both folders together for that skill.
+Some skills use files from a sibling skill, so zip the folders together:
+
+- `/curation-gap-fill`: with `curation-update-from-paper` (helpers, reference documents)
+- `/curation-charge-states`: with `curation-gap-fill` (`staging_from_md.py`)
+- `/admin-webbench-student-guide`: with `review-internal` (Curator Guide V94)
 
 ---
 
@@ -466,18 +516,24 @@ reactome-curator-workflows/
         │                                                  Glossary V95, naming-rule files
         ├── annotate-pathway-from-reviews-or-topic_name/  ← + RLE annotation reference
         ├── extract-reactions/
-        ├── release-doi-batch/                           ← + generate_crossref_xml.py
-        ├── release-qa-tracker/                          ← + compare_dirs.sh
-        ├── curation-build-illustration/                 ← + EHLD/Icon Library specs,
-        │                                                  icon_mappings/, reactome_icons.py
         ├── curation-update-from-paper/                  ← + RLE reference, Guide extract,
         │                                                  build_update_doc.py (shared helpers)
         ├── curation-gap-fill/                           ← + build_pathway_proposal.py,
         │                                                  staging_from_md.py, graphics and
         │                                                  comparison helpers
-        ├── admin-drive-readme/                           ← + update_drive_readme.py
-        ├── spotlight-article-drafter/
-        └── analysis-reactome-mcp/                        ← + reactome_mcp.py
+        ├── curation-charge-states/                      ← + queries.cypher, write_batch.py,
+        │                                                  tier_c_exceptions.tsv
+        ├── curation-new-species/                        ← + build_checklist.py
+        ├── curation-build-illustration/                 ← + EHLD/Icon Library specs,
+        │                                                  icon_mappings/, reactome_icons.py
+        ├── analysis-reactome-mcp/                       ← + reactome_mcp.py
+        ├── analysis-go-term-review/                     ← + queries.cypher, go_edit_sweep.py
+        ├── release-doi-batch/                           ← + generate_crossref_xml.py
+        ├── release-qa-tracker/                          ← + compare_dirs.sh
+        ├── admin-curation-tracking/                     ← + team_projects_report.py
+        ├── admin-webbench-student-guide/                ← + userguide_diff.py
+        ├── admin-drive-readme/                          ← + update_drive_readme.py
+        └── spotlight-article-drafter/
 ```
 
 Each skill directory holds its own `SKILL.md` plus the scripts, templates, and
